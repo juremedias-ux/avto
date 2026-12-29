@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { brand } from "@/content";
+import { brand, contact } from "@/content";
 import { isDoc } from "@/lib/cms-shared";
+import { getSiteUrl } from "@/lib/site";
 import type { Mediji } from "@/payload-types";
 
 type PageMeta = {
@@ -33,5 +34,34 @@ export function seoOf(doc: { seo?: { naslov?: string | null; opis?: string | nul
   return {
     title: doc.seo?.naslov?.trim() || fallbackTitle,
     description: doc.seo?.opis?.trim() || fallbackDescription || undefined,
+  };
+}
+
+/**
+ * Strukturirani podatki za domačo stran: spletno mesto (ime mesta v rezultatih
+ * iskanja) in organizacija. Vsebuje samo podatke, ki so vidni na strani.
+ */
+export function siteJsonLd(siteUrl: URL = getSiteUrl()): Record<string, unknown> {
+  const url = new URL("/", siteUrl).toString();
+  const organization: Record<string, unknown> = {
+    "@type": "Organization",
+    "@id": `${url}#organizacija`,
+    name: brand.name,
+    url,
+  };
+  if (contact.email) organization.email = contact.email;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${url}#spletno-mesto`,
+        name: brand.name,
+        url,
+        inLanguage: "sl",
+        publisher: { "@id": `${url}#organizacija` },
+      },
+      organization,
+    ],
   };
 }

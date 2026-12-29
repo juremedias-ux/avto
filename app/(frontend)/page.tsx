@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { isPlatformPublic } from "@/cms/access";
 import { LandingPage } from "@/components/landing/LandingPage";
 import { PlatformHome } from "@/components/platform/PlatformHome";
+import { JsonLd } from "@/components/platform/ui";
 import { getViewer } from "@/lib/cms";
 import { isCmsConfigured } from "@/lib/cms-env";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, siteJsonLd } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -25,6 +26,10 @@ export function generateMetadata(): Metadata {
 
 export default async function HomePage() {
   const viewer = await getViewer();
-  if (viewer) return <PlatformHome viewer={viewer} />;
-  return <LandingPage />;
+  return (
+    <>
+      <JsonLd data={siteJsonLd()} />
+      {viewer ? <PlatformHome viewer={viewer} /> : <LandingPage />}
+    </>
+  );
 }

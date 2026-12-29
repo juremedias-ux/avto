@@ -29,6 +29,7 @@ Projekt vsebuje tudi platformo (središče znanja, katalog izdelkov s povprašev
 - [15. Varnostne kopije in skrivnosti](#15-varnostne-kopije-in-skrivnosti)
 - [16. Odprte naloge pred javno objavo](#16-odprte-naloge-pred-javno-objavo)
 - [17. Platforma: učenje, izdelki in urejevalnik vsebin](#17-platforma-učenje-izdelki-in-urejevalnik-vsebin)
+- [18. Iskalniki (SEO)](#18-iskalniki-seo)
 - [Varnost na kratko](#varnost-na-kratko)
 - [Preverjanje kakovosti](#preverjanje-kakovosti)
 
@@ -182,6 +183,7 @@ Migracijo je varno pognati večkrat (ne podvoji tabel in ne briše podatkov).
 | `RATE_LIMIT_SECRET` | ne – skrivnost | Neobvezno. Ključ za psevdonimizacijo IP-naslovov. Če je prazen, se izpelje iz `SUPABASE_SECRET_KEY`. |
 | `CLIENT_IP_HEADER` | ne | Neobvezno. Na Vercelu pusti prazno. Na Netlifyju: `x-nf-client-connection-ip`. |
 | `ALLOW_INDEXING` | ne | `true` dovoli indeksiranje v iskalnikih. Privzeto izklopljeno; vklopi šele ob javni objavi. |
+| `GOOGLE_SITE_VERIFICATION` | ne | Neobvezno. Koda za preverjanje lastništva v Google Search Console (metoda »oznaka HTML«: samo vrednost atributa `content`). Ni skrivnost, ker je vidna v HTML-ju. Glej [18](#18-iskalniki-seo). |
 
 Pravila:
 
@@ -504,6 +506,27 @@ Ko izbereš orodje za analitiko, ga priklopiš v `lib/analytics.ts`. Orodje, ki 
 ### 17.8 Česa ta različica ne vsebuje (faza 2)
 
 Uporabniški računi za obiskovalce, plačila in spletna prodaja, obvestila po e-pošti ob novem povpraševanju, novice, ocene in mnenja, več jezikov, orodja (npr. kalkulator porabe), napredno iskanje. Pravne in homologacijske vsebine po odločitvi lastnika še niso pripravljene.
+
+---
+
+## 18. Iskalniki (SEO)
+
+Kaj je pripravljeno v kodi:
+
+- **Naslov domače strani** nastane iz imena in glavnega naslova (H1): `GradimoCamper – <hero.title>` (glej `content.ts`). Metaopis je `brand.description`.
+- **Strukturirani podatki** (JSON-LD) na domači strani: `WebSite` in `Organization` (ime, naslov strani, e-pošta za stik). Vsebujejo samo podatke, ki so vidni na strani (`lib/seo.ts`, `siteJsonLd`).
+- **Kanonični URL-ji, `sitemap.xml` in `robots.txt`** se izpeljejo iz `NEXT_PUBLIC_SITE_URL`.
+- **Preverjanje lastništva v Search Console** prek spremenljivke `GOOGLE_SITE_VERIFICATION`.
+
+Vrstni red ob vklopu iskalnikov (**vsak korak samo po odločitvi lastnika**):
+
+1. **Domena.** Odloči se, ali stran ostane na `gradimocamper.vercel.app` ali dobi lastno domeno. Poznejša menjava zahteva preusmeritve 301 in ponovno indeksiranje, zato se odloči prej. Lastno domeno dodaš v Vercel → Settings → Domains in jo vpišeš v `NEXT_PUBLIC_SITE_URL`.
+2. **Search Console.** Na <https://search.google.com/search-console> dodaj lastnost vrste »Predpona URL-ja« z dejanskim naslovom strani. Izberi metodo »Oznaka HTML«, kopiraj samo vrednost `content` in jo v Vercelu shrani kot `GOOGLE_SITE_VERIFICATION` (Production). Po ponovni objavi v Search Console klikni »Preveri«.
+3. **Indeksiranje.** V Vercelu (Production) nastavi `ALLOW_INDEXING=true` in ponovno objavi. S tem se hkrati odstranita `noindex` in prepoved v `robots.txt`. Predogledi (Preview) se nikoli ne indeksirajo.
+4. **Zemljevid strani.** V Search Console → Zemljevidi strani oddaj `sitemap.xml`. V »Pregled URL-ja« vpiši domačo stran in klikni »Zahtevaj indeksiranje«. Zapiši datum.
+5. **Merjenje.** Po 7, 28 in 90 dneh primerjaj klike, prikaze, CTR in povprečno mesto (ločeno za telefon in računalnik) ter število prijav na obvestilo v istem obdobju. Ena ročna poizvedba v Googlu ni dokaz uvrstitve.
+
+Pri besedilih ne uporabljaj kopičenja ključnih besed, skritega besedila, lažnih ocen ali kupljenih povezav. Plačane povezave morajo imeti `rel="sponsored"` ali `rel="nofollow"`.
 
 ---
 

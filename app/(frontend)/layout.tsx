@@ -8,6 +8,9 @@ const title = `${brand.name} – ${hero.title}`;
 
 export function generateMetadata(): Metadata {
   const indexing = isIndexingAllowed();
+  // Koda za preverjanje lastništva v Google Search Console (metoda »oznaka HTML«).
+  // Ni skrivnost: oznaka je javno vidna v HTML-ju strani.
+  const googleVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim();
   return {
     metadataBase: getSiteUrl(),
     title: { default: title, template: `%s | ${brand.name}` },
@@ -31,6 +34,7 @@ export function generateMetadata(): Metadata {
       description: brand.description,
     },
     formatDetection: { telephone: false, email: false, address: false },
+    ...(googleVerification ? { verification: { google: googleVerification } } : {}),
   };
 }
 

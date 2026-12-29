@@ -5,12 +5,13 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { brand, consent, contact, controller, dataLocation, privacyPage } from "@/content";
 import { isPlatformPublic } from "@/cms/access";
 import { RATE_LIMITS } from "@/lib/rate-limit";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: privacyPage.title,
   description: `Politika zasebnosti za prijavo na obvestilo ob zagonu ${brand.name}.`,
-  alternates: { canonical: "/zasebnost" },
-};
+  path: "/zasebnost",
+});
 
 /** Jasno označeno mesto, ki ga mora lastnik dopolniti. */
 function Missing({ children }: { children: ReactNode }) {
