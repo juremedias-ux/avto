@@ -13,7 +13,13 @@ export function Hero() {
             <span className="eyebrow-dot" aria-hidden="true" />
             {hero.eyebrow}
           </p>
-          <Headline as="h1" id="naslov" text={hero.title} className="display-1 mt-5" />
+          <Headline
+            as="h1"
+            id="naslov"
+            text={hero.title}
+            // Na širših zaslonih je stolpec ozek, zato je pisava nekoliko manjša, da naslov ostane v treh vrsticah.
+            className="display-1 mt-5 lg:text-[length:clamp(2.5rem,0.75rem_+_3.6vw,4.25rem)]"
+          />
           <p className="lead mt-5 max-w-[34rem]">{hero.lead}</p>
 
           <div

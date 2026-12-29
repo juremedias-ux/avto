@@ -14,8 +14,9 @@ export const brand = {
   nameParts: ["Gradimo", "Camper"] as const,
   tagline:
     "Predelava kombijev, oprema in povezave za bolj premišljeno potovanje.",
+  /** Metaopis domače strani (prikaz v iskalnikih in ob deljenju). */
   description:
-    "GradimoCamper je slovenska platforma v nastajanju za domačo predelavo kombija v camper: praktični nasveti, razlage opreme in povezave s pravimi ponudniki. Prijavi se na obvestilo ob zagonu.",
+    "Slovenska platforma v nastajanju za domačo predelavo kombija v kamper: načrtovanje, razlage opreme za elektriko, vodo in izolacijo ter povezave s ponudniki. Prijavi se na obvestilo ob zagonu.",
 };
 
 /**
@@ -58,8 +59,9 @@ export const nav = {
 
 export const hero = {
   eyebrow: "Slovenska platforma v nastajanju",
-  title: "Tvoj camper. Od ideje do poti.",
-  lead: "Načrtuješ domačo predelavo kombija? Pripravljamo praktične nasvete, razlage opreme in povezave s pravimi ponudniki. Prijavi se na obvestilo ob zagonu.",
+  /** Glavni naslov (H1); naslov strani v iskalnikih je »GradimoCamper – <title>«. */
+  title: "Predelava kombija v kamper. Od ideje do poti.",
+  lead: "Kombi predeluješ v kamper sam? GradimoCamper pripravlja praktične vsebine za načrtovanje prostora, razumljive razlage opreme za elektriko, vodo in izolacijo ter pozneje povezave s ponudniki. Prijavi se na obvestilo ob zagonu.",
 };
 
 export const form = {
@@ -101,22 +103,22 @@ export const messages = {
 
 export const preparing = {
   eyebrow: "Kaj pripravljamo",
-  title: "Manj ugibanja. Več jasnih korakov.",
+  title: "Vsebine za domačo predelavo kombija",
   intro:
     "Platforma je še v pripravi. Spodnji sklopi opisujejo, kaj nastaja, in še niso na voljo.",
   items: [
     {
-      title: "Načrtuj predelavo",
-      text: "Praktične vsebine za prve odločitve, razporeditev prostora in načrtovanje camperja.",
+      title: "Načrtovanje predelave",
+      text: "Praktične vsebine za prve odločitve, razporeditev prostora in načrtovanje kamperja.",
       status: "V pripravi",
     },
     {
-      title: "Spoznaj opremo",
-      text: "Razumljive razlage rešitev za elektriko, vodo, izolacijo in udobje na poti.",
+      title: "Razlage opreme",
+      text: "Razumljive razlage rešitev za elektriko, vodo, izolacijo, prezračevanje in udobje na poti.",
       status: "V pripravi",
     },
     {
-      title: "Poišči prave povezave",
+      title: "Povezave s ponudniki",
       text: "V prihodnje tudi povezovanje s proizvajalci, izvajalci in ponudniki opreme.",
       status: "V načrtu",
     },
@@ -124,19 +126,19 @@ export const preparing = {
 };
 
 export const story = {
-  title: "Dobro premišljen prostor. Več svobode na poti.",
-  text: "Od prvih skic do premišljenih odločitev. GradimoCamper nastaja za vse, ki želijo svoj kombi oblikovati po svoje.",
+  title: "Za koga je GradimoCamper",
+  text: "Za vse, ki želijo kombi oblikovati po svoje: od prvih skic do premišljenih odločitev o opremi.",
 };
 
 export const imageNotice =
   "Fotografije so simbolične. Prikazana vozila niso izdelki ali predelave GradimoCamper in ne nakazujejo sodelovanja s proizvajalci. Znamke in oznake pripadajo njihovim imetnikom.";
 
 export const faq = {
-  title: "Pogosta vprašanja",
+  title: "Pogosta vprašanja o GradimoCamper",
   items: [
     {
       q: "Kaj bo ponujala platforma?",
-      a: "Praktične vsebine o načrtovanju camperja, domači predelavi kombija in opremi ter pozneje povezovanje s ponudniki.",
+      a: "Praktične vsebine o načrtovanju kamperja, domači predelavi kombija in opremi ter pozneje povezovanje s ponudniki.",
     },
     {
       q: "Komu je namenjena?",
@@ -196,7 +198,7 @@ export const images = {
 export const privacyPage = {
   title: "Politika zasebnosti",
   /** Datum zadnje spremembe besedila politike. */
-  updated: "5. 11. 2026",
+  updated: "19. 11. 2026",
   /** Po pravnem pregledu nastavi na true; obvestilo spodaj se skrije. */
   legallyReviewed: false,
   reviewNotice: "Besedilo še ni pravno pregledano.",
